@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>CICD Mini Project</title></head>
+<body>
+  <h1>Hello from the Frontend (v1)</h1>
+  <p id="msg">Calling backend...</p>
+  <script>
+    // We will replace this URL with your EC2 IP / EKS load balancer later
+    const API_URL = "http://localhost:3000";
+    fetch(API_URL + "/api/hello")
+      .then(r => r.json())
+      .then(d => document.getElementById("msg").textContent = d.message)
+      .catch(() => document.getElementById("msg").textContent = "Backend not reachable yet");
+  </script>
+</body>
+</html>
